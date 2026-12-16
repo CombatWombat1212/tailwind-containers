@@ -1,0 +1,75 @@
+# tailwind-containers
+
+A tiny **Tailwind CSS v4** plugin for named, responsive container widths. Written in TypeScript.
+
+It adds a centered `.container` plus any extra sizes you name (`.container-wide`,
+`.container-narrow`, …), each growing through your breakpoints up to its own max width, and exposes
+the matching content width as a CSS variable (`--container`, `--container-wide`, …).
+
+No grid, no bleed utilities — just container widths.
+
+## Install
+
+```bash
+npm install tailwind-containers
+```
+
+## Use (defaults)
+
+In your Tailwind entry CSS, after importing Tailwind:
+
+```css
+@import "tailwindcss";
+@plugin "tailwind-containers";
+```
+
+```html
+<div class="container">default width</div>
+<div class="container-wide">wider</div>
+<div class="container-narrow">narrower</div>
+```
+
+```css
+/* the content width is also a variable */
+.hero { max-width: var(--container); }
+```
+
+## Customize
+
+Use the factory in a JS/TS config and load it with `@config`:
+
+```ts
+// tailwind.config.ts
+import { containers } from 'tailwind-containers'
+
+export default {
+  plugins: [
+    containers({
+      containers: {
+        default: {
+          center: true,
+          padding: { DEFAULT: '1.5rem' },
+          maxWidth: { sm: '40rem', md: '48rem', lg: '64rem', xl: '72rem', '2xl': '80rem' },
+        },
+      },
+    }),
+  ],
+}
+```
+
+```css
+@import "tailwindcss";
+@config "./tailwind.config.ts";
+```
+
+- The `default` entry controls `.container` / `--container`; change its `maxWidth` to retune the
+  base width.
+- Every other key `foo` becomes `.container-foo` / `--container-foo`.
+- `screens` defaults to Tailwind v4's breakpoints; override it if yours differ.
+
+## Build
+
+```bash
+npm install
+npm run build   # emits dist/index.js + dist/index.d.ts
+```
