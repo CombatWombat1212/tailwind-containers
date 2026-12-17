@@ -45,6 +45,7 @@ import { containers } from 'tailwind-containers'
 export default {
   plugins: [
     containers({
+      // No `screens` needed — breakpoints come from your @theme automatically.
       containers: {
         default: {
           center: true,
@@ -65,7 +66,8 @@ export default {
 - The `default` entry controls `.container` / `--container`; change its `maxWidth` to retune the
   base width.
 - Every other key `foo` becomes `.container-foo` / `--container-foo`.
-- `screens` defaults to Tailwind v4's breakpoints; override it if yours differ.
+- `screens` is read automatically from your project's `@theme` breakpoints (`--breakpoint-*`), so
+  you don't redeclare them; pass a `screens` option only to override.
 
 ## Build
 

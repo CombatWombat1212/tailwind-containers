@@ -19,6 +19,10 @@ export interface ContainersOptions {
      * `.container-foo` / `--container-foo`.
      */
     containers?: Record<string, ContainerConfig>;
-    /** Breakpoints for the responsive media queries. Defaults to Tailwind v4's. */
+    /**
+     * Breakpoints for the responsive media queries. When omitted, the plugin
+     * reads the project's own `@theme` breakpoints (`--breakpoint-*`), then falls
+     * back to Tailwind's built-in breakpoints.
+     */
     screens?: Screens;
 }

@@ -25,14 +25,33 @@ function contentWidth(maxWidth, padding) {
     return `calc(${maxWidth} - (${padding} + ${padding}))`;
 }
 /**
+ * Pull breakpoints from the project's resolved theme (`@theme --breakpoint-*`,
+ * or a legacy `theme.screens`). Returns null when none are usable.
+ */
+function screensFromTheme(theme) {
+    const raw = theme('screens');
+    if (!raw || typeof raw !== 'object')
+        return null;
+    const out = {};
+    for (const [key, value] of Object.entries(raw)) {
+        if (key === '__CSS_VALUES__')
+            continue;
+        if (typeof value === 'string')
+            out[key] = value;
+    }
+    return Object.keys(out).length > 0 ? out : null;
+}
+/**
  * Build the Tailwind plugin. Call with no arguments for the defaults, or pass
- * your own `containers` / `screens` to customize.
+ * your own `containers` / `screens` to customize. When `screens` is omitted the
+ * plugin reads the project's own `@theme` breakpoints (falling back to
+ * Tailwind's built-in breakpoints).
  */
 export function containers(options = {}) {
     const containerDefs = options.containers ?? defaultContainers;
-    const screens = options.screens ?? defaultScreens;
-    const screenEntries = Object.entries(screens);
-    return plugin(({ addComponents, addBase }) => {
+    return plugin(({ addComponents, addBase, theme }) => {
+        const screens = options.screens ?? screensFromTheme(theme) ?? defaultScreens;
+        const screenEntries = Object.entries(screens);
         const components = {};
         const rootStyle = {};
         for (const [name, config] of Object.entries(containerDefs)) {
