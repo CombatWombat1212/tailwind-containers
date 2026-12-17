@@ -11,8 +11,11 @@ No grid, no bleed utilities — just container widths.
 ## Install
 
 ```bash
-npm install tailwind-containers
+npm install "github:CombatWombat1212/tailwind-containers"
+# or: pnpm add -D "github:CombatWombat1212/tailwind-containers"
 ```
+
+`dist/` is committed, so installs need no build step (and no pnpm `onlyBuiltDependencies` entry).
 
 ## Use (defaults)
 
@@ -75,3 +78,5 @@ export default {
 npm install
 npm run build   # emits dist/index.js + dist/index.d.ts
 ```
+
+Commit the rebuilt `dist/` along with source changes: consumers install the committed build.
